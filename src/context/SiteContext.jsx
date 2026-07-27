@@ -302,7 +302,7 @@ export const SiteProvider = ({ children }) => {
         }
     };
 
-    const SETTINGS_VERSION = "v3";
+    const SETTINGS_VERSION = "v4";
     const [settings, setSettings] = useState(defaultSettings);
     const [loading, setLoading] = useState(true);
     const MIN_LOADING_MS = 2000;
@@ -349,8 +349,11 @@ export const SiteProvider = ({ children }) => {
                 const data = docSnap.data();
                 // Deep merge incoming data with defaults to avoid breakages during updates
                 const merged = deepMerge({ ...defaultSettings }, data);
-                // Always enforce correct founder name regardless of cached data
-                if (merged.founder) merged.founder.name = "Joby Sam";
+                // Always enforce correct founder name and subtitle regardless of cached data
+                if (merged.founder) {
+                    merged.founder.name = "Joby Sam";
+                    merged.founder.subtitle = "Principal Architect & Founder";
+                }
                 setSettings(prev => merged);
             } else {
                 console.log("No settings found in Firebase. Initializing with defaults.");
